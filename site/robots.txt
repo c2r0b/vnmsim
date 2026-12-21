@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vnmsim.c2r0b.ovh/sitemap.xml

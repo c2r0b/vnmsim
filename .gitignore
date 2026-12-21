@@ -30,3 +30,6 @@ distribute.sh
 .dbignore
 ehthumbs.db
 Thumbs.db
+
+scripts/release.env
+site/.vercel

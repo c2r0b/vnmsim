@@ -17,6 +17,16 @@ export const Container = styled.div`
   z-index: 9999;
 `;
 
+export const Logo = styled.img`
+  align-self: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin: 0 12px 0 14px;
+  user-select: none;
+  -webkit-user-drag: none;
+`;
+
 export const Input = styled.input`
   display: "none";
 `;

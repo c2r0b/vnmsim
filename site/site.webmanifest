@@ -1,0 +1,12 @@
+{
+ "name": "VNMSim",
+ "short_name": "VNMSim",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#FAF8F3",
+ "theme_color": "#F9C55B",
+ "icons": [
+  { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+  { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+ ]
+}
