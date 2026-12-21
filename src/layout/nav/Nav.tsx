@@ -160,7 +160,15 @@ const Nav = () => {
         }}
       />
 
-      <Styled.Container>{menuItems}</Styled.Container>
+      <Styled.Container>
+        <Styled.Logo
+          src="/images/logo.png"
+          alt="Von Neumann Simulator"
+          title="Von Neumann Simulator"
+          draggable={false}
+        />
+        {menuItems}
+      </Styled.Container>
     </>
   );
 };
