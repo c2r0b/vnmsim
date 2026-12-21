@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VNMSim: a Von Neumann machine simulator for students and teachers</title>
+<meta name="description" content="Write a few instructions and watch the CPU, memory and buses run them, step by step. Free and open source. Use it in your browser, or download it for macOS, Windows and Linux.">
+<link rel="canonical" href="https://vnmsim.c2r0b.ovh/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E0D0A" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<!-- Before the stylesheets: applies a saved light or dark choice before anything is drawn. -->
+<script src="theme.js"></script>
+<meta name="application-name" content="VNMSim">
+<link rel="icon" href="icon-64.png" type="image/png" sizes="64x64">
+<link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<!-- Shown when a link to the page is shared. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VNMSim">
+<meta property="og:url" content="https://vnmsim.c2r0b.ovh/">
+<meta property="og:title" content="VNMSim: see how a Von Neumann machine works">
+<meta property="og:description" content="Write a few instructions and watch the CPU, memory and buses run them, step by step. Free, open source, in your browser or on your desktop.">
+<meta property="og:image" content="https://vnmsim.c2r0b.ovh/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VNMSim: the simulator showing a program, the memory, the registers and the buses.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VNMSim: see how a Von Neumann machine works">
+<meta name="twitter:description" content="Write a few instructions and watch the CPU, memory and buses run them, step by step. Free and open source.">
+<meta name="twitter:image" content="https://vnmsim.c2r0b.ovh/og.png">
+<!-- Fonts, styles and the script are all served from here. The only request the page makes is, for the download links, to GitHub's public release list. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; manifest-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+<link rel="preload" href="fonts/source-serif-4-latin-0d04bb72.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-3b51f6f1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://vnmsim.c2r0b.ovh/#website",
+   "url": "https://vnmsim.c2r0b.ovh/",
+   "name": "VNMSim",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://vnmsim.c2r0b.ovh/#app",
+   "name": "VNMSim",
+   "alternateName": "Von Neumann Simulator",
+   "applicationCategory": "EducationalApplication",
+   "operatingSystem": "Web, macOS, Windows, Linux",
+   "description": "A simulator of the Von Neumann machine for students and teachers.",
+   "url": "https://vnmsim.c2r0b.ovh/",
+   "license": "https://opensource.org/licenses/MIT",
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+   "author": { "@type": "Person", "name": "Lorenzo Ganni" }
+  }
+ ]
+}
+</script>
+</head>
+<body id="top">
+
+<header class="head" data-head>
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="VNMSim, back to top"><img src="icon-128.png" width="34" height="34" alt=""><span>VNMSim</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how" class="nl">How it works</a>
+      <a href="#features" class="nl">Features</a>
+      <a href="#download" class="nl">Download</a>
+      <a href="#faq" class="nl">FAQ</a>
+      <a href="https://github.com/c2r0b/vnmsim" class="nl" aria-label="VNMSim on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      <button type="button" class="themetoggle" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="https://app.vnmsim.c2r0b.ovh" class="btn small">Open web app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <span class="pill up d1"><b>FREE</b>Open source · No account needed</span>
+      <h1 class="up d2">See how a Von Neumann machine <em>really works.</em></h1>
+      <p class="lede up d3">Write a few instructions and watch the CPU, the memory and the buses run them, one step at a time. Made for students who are learning and teachers who are explaining.</p>
+      <div class="cta-row up d4">
+        <a class="btn" href="https://app.vnmsim.c2r0b.ovh">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          Open the web version
+        </a>
+        <a class="btn ghost" href="https://github.com/c2r0b/vnmsim/releases/latest/download/VNMSim-macOS.dmg" data-os-button>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          <span data-os-label>Download for Mac</span>
+        </a>
+      </div>
+      <p class="cta-note up d4">The web version runs in your browser. The desktop app also works offline.</p>
+      <ul class="chips up d5">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free, MIT licensed</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No sign-up, no tracking</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mac, Windows, Linux and web</li>
+      </ul>
+    </div>
+
+    <figure class="shot up d5">
+      <div class="frame">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img class="shot-dark" src="images/app-dark.webp" width="2600" height="1600" alt="The simulator: a program in the editor, the memory with its variables, the processor registers and the buses between them." fetchpriority="high">
+        <img class="shot-light" src="images/app-light.webp" width="2600" height="1600" alt="" aria-hidden="true">
+      </div>
+      <figcaption class="caption">The simulator running a program that adds two numbers.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats" aria-label="VNMSim at a glance">
+  <div class="wrap">
+    <div class="statgrid rv">
+      <a href="#language" class="stat">
+        <span class="stop"><span class="sicon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span class="sdots" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span></span>
+        <span class="srow"><span class="num"><span class="count to10" aria-hidden="true"></span><span class="sr">10</span></span><span class="lbl">instructions</span></span>
+        <span class="sdesc">LOD, STO, ADD, SUB, MUL, DIV, JMZ, JMP, NOP and HLT.</span>
+        <span class="go">The instruction set<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="#download" class="stat">
+        <span class="stop"><span class="sicon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="sdots" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span></span>
+        <span class="srow"><span class="num"><span class="count to4" aria-hidden="true"></span><span class="sr">4</span></span><span class="lbl">ways to run it</span></span>
+        <span class="sdesc">Web, macOS, Windows and Linux. Same simulator everywhere.</span>
+        <span class="go">Get VNMSim<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="#faq" class="stat">
+        <span class="stop"><span class="sicon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="stag" aria-hidden="true">Local only</span></span>
+        <span class="srow"><span class="num"><span class="count to0" aria-hidden="true"></span><span class="sr">0</span></span><span class="lbl">accounts needed</span></span>
+        <span class="sdesc">Open it and start. Your work stays on your computer.</span>
+        <span class="go">Privacy<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="#how" class="stat">
+        <span class="stop"><span class="sicon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"/></svg></span><span class="sdots" aria-hidden="true"><i class="lit"></i><i class="lit"></i><i class="lit"></i></span></span>
+        <span class="srow"><span class="num"><span class="count to1" aria-hidden="true"></span><span class="sr">1</span></span><span class="lbl">click to start</span></span>
+        <span class="sdesc">Pick a sample, press run, and watch it go.</span>
+        <span class="go">How it works<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">How it works</p>
+      <h2>A textbook machine, made visible.</h2>
+      <p class="sub">The Von Neumann machine is easy to describe and hard to picture. VNMSim shows every fetch, every register and every trip over the bus as it happens.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv">
+        <div class="vis" aria-hidden="true">
+          <div class="mini"><span class="c">// X + Y = Z</span><br><span class="k">LOD</span> X<br><span class="k">ADD</span> Y<br><span class="k">STO</span> Z<br><span class="k">HLT</span></div>
+        </div>
+        <div class="txt">
+          <span class="step">01 · Write</span>
+          <h3>Type a short program</h3>
+          <p>Use ten simple instructions and name your variables. The editor highlights mistakes as you type, and comments work like you expect.</p>
+        </div>
+      </article>
+      <article class="card rv rv2">
+        <div class="vis" aria-hidden="true">
+          <div class="regs">
+            <div class="reg"><span>PC</span><b>1</b></div>
+            <div class="reg"><span>IR</span><b>ADD Y</b></div>
+            <div class="reg on"><span>ACC</span><b>4</b></div>
+            <div class="reg"><span>ALU</span><b>2 + 2</b></div>
+          </div>
+        </div>
+        <div class="txt">
+          <span class="step">02 · Run</span>
+          <h3>Watch every step</h3>
+          <p>Run it all at once, or go one step at a time. The program counter, the instruction register, the ALU and the accumulator update as the data moves.</p>
+        </div>
+      </article>
+      <article class="card rv rv3">
+        <div class="vis" aria-hidden="true">
+          <div class="files">
+            <div class="file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>addition<small>sample</small></div>
+            <div class="file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>is-even<small>sample</small></div>
+            <div class="file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>homework<small>.vnsp</small></div>
+          </div>
+        </div>
+        <div class="txt">
+          <span class="step">03 · Learn</span>
+          <h3>Start from a sample, keep your work</h3>
+          <p>Open a ready-made program to see the basics. Save your own as a file, and drop it back in later, or send it to a classmate.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Features</p>
+      <h2>Everything you need to follow along.</h2>
+    </div>
+    <div class="feats">
+      <div class="feat rv"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span><h3>Step by step</h3><p>Pause, go one instruction at a time, or let it run. You choose the pace.</p></div>
+      <div class="feat rv rv2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><h3>Live memory</h3><p>See the memory cells and your variables change as the program writes to them.</p></div>
+      <div class="feat rv rv3"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><h3>CPU and buses</h3><p>The ALU, the registers and the address and data buses, animated as they work.</p></div>
+      <div class="feat rv"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/></svg></span><h3>Ready-made samples</h3><p>Addition, power, square root, modulo, is-even and more, to learn from.</p></div>
+      <div class="feat rv rv2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><h3>Statistics</h3><p>See how many times each instruction ran, and compare two ways to solve the same problem.</p></div>
+      <div class="feat rv rv3"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg></span><h3>Save and share</h3><p>Save to a file with the full machine state, and drag it back in to continue.</p></div>
+      <div class="feat rv"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12M9 3v2M5 12c2 0 6-2 7-7M7 9c1 2 4 4 7 5M13 21l5-11 5 11M15 17h6"/></svg></span><h3>Your language</h3><p>Translated by the community, so a class can use it in its own language.</p></div>
+      <div class="feat rv rv2"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M2 9a14 14 0 0 1 20 0"/><path d="M3 3l18 18"/></svg></span><h3>Works offline</h3><p>The desktop app needs no connection, so it is fine for a classroom with poor Wi-Fi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="language">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">The instruction set</p>
+      <h2>Ten instructions. That is the whole machine.</h2>
+      <p class="sub">Small enough to learn in a few minutes, and enough to build real programs: loops, conditions, even division by repeated subtraction.</p>
+      <ul class="ops">
+        <li><b>LOD</b>load into the accumulator</li>
+        <li><b>STO</b>store into a variable</li>
+        <li><b>ADD</b>add to the accumulator</li>
+        <li><b>SUB</b>subtract from it</li>
+        <li><b>MUL</b>multiply it</li>
+        <li><b>DIV</b>divide it</li>
+        <li><b>JMZ</b>jump if it is zero</li>
+        <li><b>JMP</b>jump to a cell</li>
+        <li><b>NOP</b>do nothing</li>
+        <li><b>HLT</b>stop the machine</li>
+      </ul>
+    </div>
+    <div class="codebox rv rv2" role="img" aria-label="A program that checks whether X is even">
+      <div class="tab"><span>is-even.vnsp</span><span>X = 4</span></div>
+<pre><span class="c">// is X even? Z = 1 if yes</span>
+<span class="k">LOD</span> X
+<span class="k">DIV</span> #2
+<span class="k">MUL</span> #2
+<span class="k">STO</span> Y
+<span class="k">LOD</span> X
+<span class="k">SUB</span> Y
+<span class="k">JMZ</span> 11
+<span class="k">LOD</span> #0
+<span class="k">STO</span> Z
+<span class="k">JMP</span> 13
+<span class="k">LOD</span> #1
+<span class="k">STO</span> Z
+<span class="k">HLT</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="dl block" id="download">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Get VNMSim</p>
+      <h2>Use it in the browser, or install it.</h2>
+      <p class="sub">All of them are free and are the same simulator. Install the desktop app if you want it offline.</p>
+    </div>
+    <div class="dlgrid">
+      <article class="os" data-os="web">
+        <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <h3>Web</h3>
+        <p class="meta">Any modern browser, on a computer or a tablet.</p>
+        <div class="links"><a class="btn" href="https://app.vnmsim.c2r0b.ovh">Open web version</a></div>
+      </article>
+      <article class="os" data-os="mac">
+        <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>
+        <h3>macOS</h3>
+        <p class="meta">Apple silicon and Intel, in one download.</p>
+        <div class="links"><a class="btn" href="https://github.com/c2r0b/vnmsim/releases/latest/download/VNMSim-macOS.dmg" data-asset="mac">Download .dmg</a></div>
+      </article>
+      <article class="os" data-os="win">
+        <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5l7-1v7H3zM12 4.3l9-1.3v8.5h-9zM3 13h7v7l-7-1zM12 13h9v8.5l-9-1.3z"/></svg></span>
+        <h3>Windows</h3>
+        <p class="meta">Windows 10 and 11, 64-bit.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/c2r0b/vnmsim/releases/latest" data-asset="win-exe">Download installer</a>
+          <details class="more"><summary>More options</summary><a class="alt" href="https://github.com/c2r0b/vnmsim/releases/latest" data-asset="win-msi">.msi package</a></details>
+        </div>
+      </article>
+      <article class="os" data-os="linux">
+        <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>
+        <h3>Linux</h3>
+        <p class="meta">64-bit, as an AppImage or a package.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/c2r0b/vnmsim/releases/latest" data-asset="linux-appimage">Download AppImage</a>
+          <details class="more"><summary>More options</summary><a class="alt" href="https://github.com/c2r0b/vnmsim/releases/latest" data-asset="linux-deb">.deb package</a><a class="alt" href="https://github.com/c2r0b/vnmsim/releases/latest" data-asset="linux-rpm">.rpm package</a></details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Questions</p>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is it really free?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Yes. VNMSim is open source under the MIT license, with no ads, no account and no paid version.</p>
+      </details>
+      <details>
+        <summary>Does it collect my data?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>No. It uses no analytics or advertising, and your programs stay on your computer. Read the <a href="https://github.com/c2r0b/vnmsim/blob/main/PRIVACY.md">privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>Should I use the web version or the app?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>They are the same simulator. The web version needs nothing installed, which suits a classroom with shared computers. The desktop app works offline, and opens your saved files with a double click.</p>
+      </details>
+      <details>
+        <summary>Can I help translate it, or report a bug?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Yes, please. Translations are done on <a href="https://www.transifex.com/lorenzo-ganni/vnmsim/">Transifex</a>, and bugs and ideas go to <a href="https://github.com/c2r0b/vnmsim/issues">GitHub</a>.</p>
+      </details>
+      <details>
+        <summary>Is this the Zanichelli simulator?<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>No. A separate simulator, in Italian only, was made in 2015 for Zanichelli Editore as an extension of the work of Giorgio Meini and Fiorenzo Formichi. It was inspired by this one. You can <a href="http://goo.gl/hSwG4m">find it here</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#top" class="logo"><img src="icon-128.png" width="30" height="30" alt=""><span>VNMSim</span></a>
+      <p>A simulator of the Von Neumann machine, made by <a href="https://github.com/c2r0b">Lorenzo Ganni</a> for students and teachers.</p>
+    </div>
+    <ul>
+      <li><a href="https://app.vnmsim.c2r0b.ovh">Web version</a></li>
+      <li><a href="https://github.com/c2r0b/vnmsim">GitHub</a></li>
+      <li><a href="https://github.com/c2r0b/vnmsim/blob/main/PRIVACY.md">Privacy</a></li>
+      <li><a href="https://github.com/c2r0b/vnmsim/blob/main/LICENSE">MIT license</a></li>
+      <li><a href="https://www.transifex.com/lorenzo-ganni/vnmsim/">Translate</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
