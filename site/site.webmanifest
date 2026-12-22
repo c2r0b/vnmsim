@@ -6,7 +6,21 @@
  "background_color": "#FAF8F3",
  "theme_color": "#F9C55B",
  "icons": [
-  { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-  { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ],
+ "id": "/",
+ "description": "A simulator of the Von Neumann machine for students and teachers.",
+ "lang": "en",
+ "categories": [
+  "education"
  ]
 }
