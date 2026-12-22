@@ -6,13 +6,16 @@
 <title>VNMSim: a Von Neumann machine simulator for students and teachers</title>
 <meta name="description" content="Write a few instructions and watch the CPU, memory and buses run them, step by step. Free and open source. Use it in your browser, or download it for macOS, Windows and Linux.">
 <link rel="canonical" href="https://vnmsim.c2r0b.ovh/">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Lorenzo Ganni">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#FAF8F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E0D0A" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <!-- Before the stylesheets: applies a saved light or dark choice before anything is drawn. -->
 <script src="theme.js"></script>
 <meta name="application-name" content="VNMSim">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="icon-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,6 +23,7 @@
 <!-- Shown when a link to the page is shared. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VNMSim">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://vnmsim.c2r0b.ovh/">
 <meta property="og:title" content="VNMSim: see how a Von Neumann machine works">
 <meta property="og:description" content="Write a few instructions and watch the CPU, memory and buses run them, step by step. Free, open source, in your browser or on your desktop.">
@@ -32,6 +36,7 @@
 <meta name="twitter:title" content="VNMSim: see how a Von Neumann machine works">
 <meta name="twitter:description" content="Write a few instructions and watch the CPU, memory and buses run them, step by step. Free and open source.">
 <meta name="twitter:image" content="https://vnmsim.c2r0b.ovh/og.png">
+<meta name="twitter:image:alt" content="VNMSim: the simulator showing a program, the memory, the registers and the buses.">
 <!-- Fonts, styles and the script are all served from here. The only request the page makes is, for the download links, to GitHub's public release list. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; script-src 'self'; manifest-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
 <link rel="preload" href="fonts/source-serif-4-latin-0d04bb72.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,20 +52,140 @@
    "@id": "https://vnmsim.c2r0b.ovh/#website",
    "url": "https://vnmsim.c2r0b.ovh/",
    "name": "VNMSim",
-   "inLanguage": "en"
+   "description": "A simulator of the Von Neumann machine for students and teachers.",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://vnmsim.c2r0b.ovh/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://vnmsim.c2r0b.ovh/#author",
+   "name": "Lorenzo Ganni",
+   "url": "https://github.com/c2r0b",
+   "sameAs": [
+    "https://github.com/c2r0b"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://vnmsim.c2r0b.ovh/#webpage",
+   "url": "https://vnmsim.c2r0b.ovh/",
+   "name": "VNMSim: a Von Neumann machine simulator for students and teachers",
+   "isPartOf": {
+    "@id": "https://vnmsim.c2r0b.ovh/#website"
+   },
+   "about": {
+    "@id": "https://vnmsim.c2r0b.ovh/#app"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://vnmsim.c2r0b.ovh/og.png",
+    "width": 1200,
+    "height": 630
+   },
+   "inLanguage": "en",
+   "dateModified": "2026-12-22"
   },
   {
    "@type": "SoftwareApplication",
    "@id": "https://vnmsim.c2r0b.ovh/#app",
    "name": "VNMSim",
-   "alternateName": "Von Neumann Simulator",
+   "alternateName": [
+    "Von Neumann Simulator",
+    "Von Neumann machine simulator"
+   ],
    "applicationCategory": "EducationalApplication",
+   "applicationSubCategory": "Computer architecture simulator",
    "operatingSystem": "Web, macOS, Windows, Linux",
-   "description": "A simulator of the Von Neumann machine for students and teachers.",
+   "description": "Write a few instructions and watch the CPU, memory and buses of a Von Neumann machine run them, step by step.",
    "url": "https://vnmsim.c2r0b.ovh/",
+   "image": "https://vnmsim.c2r0b.ovh/og.png",
+   "screenshot": "https://vnmsim.c2r0b.ovh/images/app-light.webp",
+   "installUrl": "https://github.com/c2r0b/vnmsim/releases/latest",
+   "downloadUrl": "https://github.com/c2r0b/vnmsim/releases/latest",
+   "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://github.com/c2r0b/vnmsim#readme"
+   },
+   "isAccessibleForFree": true,
    "license": "https://opensource.org/licenses/MIT",
-   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-   "author": { "@type": "Person", "name": "Lorenzo Ganni" }
+   "inLanguage": "en",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "featureList": [
+    "Step-by-step execution",
+    "Live memory and variables",
+    "Animated CPU, ALU, registers and buses",
+    "Ready-made sample programs",
+    "Instruction statistics",
+    "Save and reopen programs as files",
+    "Works offline in the desktop app",
+    "Translated by the community"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock"
+   },
+   "author": {
+    "@id": "https://vnmsim.c2r0b.ovh/#author"
+   },
+   "publisher": {
+    "@id": "https://vnmsim.c2r0b.ovh/#author"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://vnmsim.c2r0b.ovh/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is it really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. VNMSim is open source under the MIT license, with no ads, no account and no paid version."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it collect my data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It uses no analytics or advertising, and your programs stay on your computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I use the web version or the app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are the same simulator. The web version needs nothing installed, which suits a classroom with shared computers. The desktop app works offline, and opens your saved files with a double click."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I help translate it, or report a bug?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, please. Translations are done on Transifex, and bugs and ideas go to GitHub."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this the Zanichelli simulator?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A separate simulator, in Italian only, was made in 2015 for Zanichelli Editore as an extension of the work of Giorgio Meini and Fiorenzo Formichi. It was inspired by this one."
+     }
+    }
+   ]
   }
  ]
 }
